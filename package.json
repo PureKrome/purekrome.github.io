@@ -46,7 +46,6 @@
   },
   "overrides": {
     "fflate": "^0.7.5",
-    "fast-xml-parser": "^5.12.1",
     "mdast-util-gfm-strikethrough": "^2.0.1",
     "mdast-util-to-markdown": "^2.1.3"
   }
