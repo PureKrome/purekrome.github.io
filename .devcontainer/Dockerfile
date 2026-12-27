@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/devcontainers/javascript-node:5-24-bookworm
+FROM mcr.microsoft.com/devcontainers/javascript-node:5-26-bookworm
 
 # Enable reliable file watching in containerized environments (especially on Windows/macOS hosts)
 ENV WATCHPACK_POLLING=true
