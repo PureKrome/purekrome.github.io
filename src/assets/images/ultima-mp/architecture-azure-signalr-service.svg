@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Hypothetical architecture with Azure SignalR Service on its free tier</title>
+  <rect x="0" y="0" width="1200" height="700" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <text x="600" y="44" text-anchor="middle" font-size="26" font-weight="700" fill="#1f2328">What if I'd added Azure SignalR Service? (a thought experiment)</text>
+
+  <!-- Browsers -->
+  <rect x="20" y="90" width="170" height="230" rx="10" fill="#f6f8fa" stroke="#57606a" stroke-width="2"/>
+  <text x="105" y="120" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">Players</text>
+  <rect x="38" y="140" width="134" height="52" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="2"/>
+  <text x="105" y="172" text-anchor="middle" font-size="16" fill="#1f2328">Browser 1</text>
+  <rect x="38" y="204" width="134" height="52" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="2"/>
+  <text x="105" y="236" text-anchor="middle" font-size="16" fill="#1f2328">Browser 2</text>
+  <rect x="38" y="268" width="134" height="40" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="2"/>
+  <text x="105" y="294" text-anchor="middle" font-size="16" fill="#1f2328">... up to 20</text>
+
+  <!-- Arrow browsers <-> Worker -->
+  <line x1="198" y1="205" x2="252" y2="205" stroke="#1f2328" stroke-width="3"/>
+  <polygon points="260,205 246,198 246,212" fill="#1f2328"/>
+  <polygon points="190,205 204,198 204,212" fill="#1f2328"/>
+
+  <!-- Worker -->
+  <rect x="260" y="90" width="210" height="230" rx="10" fill="#fff4e8" stroke="#f38020" stroke-width="3"/>
+  <text x="365" y="122" text-anchor="middle" font-size="18" font-weight="700" fill="#b85c00">Cloudflare Worker</text>
+  <text x="365" y="146" text-anchor="middle" font-size="14" fill="#57606a">(free)</text>
+  <text x="365" y="190" text-anchor="middle" font-size="15" fill="#1f2328">Serves the page</text>
+  <text x="365" y="216" text-anchor="middle" font-size="15" fill="#1f2328">Proxies the WebSocket</text>
+  <text x="365" y="242" text-anchor="middle" font-size="15" fill="#1f2328">to the SignalR Service</text>
+
+  <!-- Arrow Worker <-> SignalR Service -->
+  <line x1="478" y1="205" x2="532" y2="205" stroke="#1f2328" stroke-width="3"/>
+  <polygon points="540,205 526,198 526,212" fill="#1f2328"/>
+  <polygon points="470,205 484,198 484,212" fill="#1f2328"/>
+
+  <!-- Azure SignalR Service -->
+  <rect x="540" y="90" width="330" height="230" rx="10" fill="#e8f3fc" stroke="#0078d4" stroke-width="3"/>
+  <text x="705" y="122" text-anchor="middle" font-size="18" font-weight="700" fill="#005a9e">Azure SignalR Service</text>
+  <text x="705" y="146" text-anchor="middle" font-size="14" fill="#57606a">(Free tier, one unit)</text>
+  <rect x="560" y="164" width="290" height="140" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="2"/>
+  <text x="705" y="192" text-anchor="middle" font-size="16" font-weight="700" fill="#c62828">Free-tier limits</text>
+  <text x="576" y="222" font-size="15" fill="#1f2328">• 20 concurrent connections</text>
+  <text x="576" y="248" font-size="15" font-weight="700" fill="#c62828">• 20,000 messages a day</text>
+  <text x="576" y="274" font-size="15" fill="#1f2328">• Counts messages out to players</text>
+  <text x="576" y="296" font-size="15" fill="#1f2328">• No SLA</text>
+
+  <!-- Arrow SignalR Service <-> App Service -->
+  <line x1="878" y1="205" x2="932" y2="205" stroke="#1f2328" stroke-width="3"/>
+  <polygon points="940,205 926,198 926,212" fill="#1f2328"/>
+  <polygon points="870,205 884,198 884,212" fill="#1f2328"/>
+
+  <!-- App Service -->
+  <rect x="940" y="90" width="240" height="230" rx="10" fill="#e8f3fc" stroke="#0078d4" stroke-width="3"/>
+  <text x="1060" y="122" text-anchor="middle" font-size="18" font-weight="700" fill="#005a9e">Azure App Service</text>
+  <text x="1060" y="146" text-anchor="middle" font-size="14" fill="#57606a">(F1, free; still needed)</text>
+  <text x="1060" y="190" text-anchor="middle" font-size="15" fill="#1f2328">The game's hub</text>
+  <text x="1060" y="216" text-anchor="middle" font-size="15" fill="#1f2328">The world and its</text>
+  <text x="1060" y="238" text-anchor="middle" font-size="15" fill="#1f2328">300 ms tick</text>
+  <text x="1060" y="276" text-anchor="middle" font-size="14" fill="#57606a">Talks to the Service,</text>
+  <text x="1060" y="296" text-anchor="middle" font-size="14" fill="#57606a">not to the players</text>
+
+  <!-- The arithmetic -->
+  <rect x="20" y="350" width="1160" height="330" rx="10" fill="#fff5f5" stroke="#c62828" stroke-width="2"/>
+  <text x="40" y="386" font-size="20" font-weight="700" fill="#c62828">More connections than F1's five, but far fewer messages than a day of play needs</text>
+  <text x="40" y="426" font-size="16" fill="#1f2328">The Service counts every message it sends out to a player. In my 30-minute run, one player was sent 2,141 of them</text>
+  <text x="40" y="450" font-size="16" fill="#1f2328">(2,120 views + 21 time updates), which is about 4,300 an hour.</text>
+
+  <rect x="40" y="474" width="1120" height="1" fill="#e6b8b8"/>
+  <text x="40" y="508" font-size="17" font-weight="700" fill="#1f2328">How long the free 20,000 messages would last:</text>
+  <text x="60" y="540" font-size="16" fill="#1f2328">• One player, with today's design (view only when it changes):  about 4.7 hours</text>
+  <text x="60" y="570" font-size="16" fill="#1f2328">• Three players, with today's design:  about 1.5 hours</text>
+  <text x="60" y="600" font-size="16" fill="#1f2328">• One player, with my first design (clock sent on every tick, 6,114 messages per 30 min):  under 2 hours</text>
+  <text x="40" y="650" font-size="15" fill="#57606a">Arithmetic from my own measurements, not a test of the real service. A message over 2 KB counts as several.</text>
+</svg>

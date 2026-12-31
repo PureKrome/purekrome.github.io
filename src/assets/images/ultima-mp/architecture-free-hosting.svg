@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Architecture: browsers, a free Cloudflare Worker, and a free Azure App Service</title>
+  <rect x="0" y="0" width="1200" height="660" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <text x="600" y="44" text-anchor="middle" font-size="26" font-weight="700" fill="#1f2328">The experiment: one shared Ultima world, on free tiers only</text>
+
+  <!-- Browsers -->
+  <rect x="20" y="90" width="180" height="270" rx="10" fill="#f6f8fa" stroke="#57606a" stroke-width="2"/>
+  <text x="110" y="120" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">Players</text>
+  <rect x="40" y="140" width="140" height="56" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="2"/>
+  <text x="110" y="174" text-anchor="middle" font-size="16" fill="#1f2328">Browser 1</text>
+  <rect x="40" y="208" width="140" height="56" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="2"/>
+  <text x="110" y="242" text-anchor="middle" font-size="16" fill="#1f2328">Browser 2</text>
+  <rect x="40" y="276" width="140" height="56" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="2"/>
+  <text x="110" y="310" text-anchor="middle" font-size="16" fill="#1f2328">Browser 3 ... 5</text>
+
+  <!-- Arrow browsers <-> Cloudflare -->
+  <line x1="208" y1="225" x2="312" y2="225" stroke="#1f2328" stroke-width="3"/>
+  <polygon points="320,225 306,218 306,232" fill="#1f2328"/>
+  <polygon points="200,225 214,218 214,232" fill="#1f2328"/>
+  <text x="260" y="196" text-anchor="middle" font-size="14" fill="#1f2328">page +</text>
+  <text x="260" y="214" text-anchor="middle" font-size="14" fill="#1f2328">WebSocket</text>
+
+  <!-- Cloudflare -->
+  <rect x="320" y="90" width="380" height="380" rx="10" fill="#fff4e8" stroke="#f38020" stroke-width="3"/>
+  <text x="510" y="122" text-anchor="middle" font-size="20" font-weight="700" fill="#b85c00">Cloudflare (free plan)</text>
+  <rect x="340" y="140" width="340" height="190" rx="8" fill="#ffffff" stroke="#f38020" stroke-width="2"/>
+  <text x="510" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">Worker</text>
+  <text x="360" y="204" font-size="16" fill="#1f2328">• Serves the page (static assets)</text>
+  <text x="360" y="232" font-size="16" fill="#1f2328">• Forwards the live WebSocket</text>
+  <text x="360" y="260" font-size="16" fill="#1f2328">• Adds a secret header on the way</text>
+  <text x="360" y="288" font-size="16" fill="#1f2328">• Cron: asks /health every 10 min</text>
+  <text x="378" y="316" font-size="16" fill="#1f2328">(keeps the free app awake)</text>
+  <rect x="340" y="350" width="340" height="96" rx="8" fill="#ffffff" stroke="#f38020" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="510" y="380" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">Turnstile</text>
+  <text x="510" y="406" text-anchor="middle" font-size="16" fill="#1f2328">"Are you human?" check</text>
+  <text x="510" y="430" text-anchor="middle" font-size="14" fill="#57606a">(planned for Milestone 2)</text>
+
+  <!-- Arrow Cloudflare <-> Azure -->
+  <line x1="708" y1="225" x2="852" y2="225" stroke="#1f2328" stroke-width="3"/>
+  <polygon points="860,225 846,218 846,232" fill="#1f2328"/>
+  <polygon points="700,225 714,218 714,232" fill="#1f2328"/>
+  <text x="780" y="180" text-anchor="middle" font-size="14" fill="#1f2328">WebSocket +</text>
+  <text x="780" y="198" text-anchor="middle" font-size="14" fill="#1f2328">secret header</text>
+
+  <!-- Azure -->
+  <rect x="860" y="90" width="320" height="380" rx="10" fill="#e8f3fc" stroke="#0078d4" stroke-width="3"/>
+  <text x="1020" y="122" text-anchor="middle" font-size="18" font-weight="700" fill="#005a9e">Azure App Service · F1 (free)</text>
+  <rect x="880" y="140" width="280" height="170" rx="8" fill="#ffffff" stroke="#0078d4" stroke-width="2"/>
+  <text x="1020" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">ASP.NET Core + SignalR</text>
+  <text x="896" y="204" font-size="16" fill="#1f2328">• WebSockets only</text>
+  <text x="896" y="232" font-size="16" fill="#1f2328">• The world lives in memory</text>
+  <text x="896" y="260" font-size="16" fill="#1f2328">• One tick every 300 ms</text>
+  <text x="896" y="288" font-size="16" fill="#1f2328">• Rules in a plain C# project</text>
+  <rect x="880" y="326" width="280" height="120" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="2"/>
+  <text x="1020" y="354" text-anchor="middle" font-size="16" font-weight="700" fill="#c62828">The free-tier limits</text>
+  <text x="896" y="380" font-size="14" fill="#1f2328">60 CPU minutes a day</text>
+  <text x="896" y="402" font-size="14" fill="#1f2328">165 MB outbound a day</text>
+  <text x="896" y="424" font-size="14" fill="#1f2328">5 WebSockets; idle sleep ~20 min</text>
+
+  <!-- Direct route blocked -->
+  <path d="M110 360 V 520 H 1020 V 478" fill="none" stroke="#c62828" stroke-width="3" stroke-dasharray="10 7"/>
+  <polygon points="1020,472 1013,488 1027,488" fill="#c62828"/>
+  <rect x="330" y="504" width="460" height="32" rx="6" fill="#ffffff"/>
+  <text x="560" y="527" text-anchor="middle" font-size="16" font-weight="700" fill="#c62828">Straight to the Azure address: 403 Forbidden</text>
+
+  <!-- What the free Cloudflare plan gives -->
+  <rect x="20" y="560" width="1160" height="84" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="2"/>
+  <text x="40" y="590" font-size="16" font-weight="700" fill="#b85c00">What Cloudflare's free plan gives me:</text>
+  <text x="40" y="616" font-size="16" fill="#1f2328">100,000 Worker requests a day  •  10 ms of CPU per request  •  static assets are free and unlimited</text>
+  <text x="40" y="638" font-size="16" fill="#1f2328">Cron Triggers  •  Turnstile  •  DDoS protection  •  global edge caching  •  Bot Fight Mode</text>
+</svg>
