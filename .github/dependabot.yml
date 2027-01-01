@@ -5,6 +5,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Only propose versions that have been published for at least 7 days.
+    # (Security updates ignore the cooldown and are raised immediately.)
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     commit-message:
       prefix: "deps"
@@ -18,3 +22,15 @@ updates:
       # Remove this once they support it.
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
+
+  # Keep the GitHub Actions used in .github/workflows up to date
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
+      include: "scope"
