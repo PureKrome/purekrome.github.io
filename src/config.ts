@@ -4,7 +4,6 @@ export const SITE = {
   profile: null,
   desc: "Notes for future you and future me from Pure Krome (aka. Justin Adler).",
   title: "Pure Krome",
-  ogImage: "astropaper-og.jpg",
   lightAndDarkMode: true,
   postPerIndex: 4,
   postPerPage: 4,

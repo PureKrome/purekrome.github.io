@@ -16,3 +16,6 @@ RUN npm install -g npm@11.11.1 \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 USER node
+
+# Pre-create so the named volume mounted here is owned by node, not root
+RUN mkdir -p /home/node/.claude
