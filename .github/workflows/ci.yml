@@ -62,3 +62,23 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # Clear Cloudflare's cached copies so new posts/edits show up immediately.
+      # Needs repo variable CLOUDFLARE_ZONE_ID and repo secret CLOUDFLARE_CACHE_PURGE_TOKEN
+      # (token scope: Zone > Cache Purge). Skipped if either is not set.
+      # Non-fatal: a purge failure must not fail an already-successful deploy.
+      - name: "🧹 Purge Cloudflare cache"
+        continue-on-error: true
+        env:
+          CLOUDFLARE_ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
+          CLOUDFLARE_CACHE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_CACHE_PURGE_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_ZONE_ID" ] || [ -z "$CLOUDFLARE_CACHE_PURGE_TOKEN" ]; then
+            echo "Cloudflare secrets not set; skipping cache purge."
+            exit 0
+          fi
+          curl --fail-with-body -sS -X POST \
+            "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" \
+            -H "Authorization: Bearer ${CLOUDFLARE_CACHE_PURGE_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}'
